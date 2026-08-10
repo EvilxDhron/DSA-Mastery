@@ -203,3 +203,104 @@ function isAutomorphic(n) {
   if (sqrt % Math.pow(10, count) === copy) return "Yes";
   else return "No";
 }
+
+/* 
+
+  Print All Factors of a Number
+
+  Description
+  Write a program that accepts an integer "n" as input and prints all the factors of "n". A factor of a number is an integer that divides the number evenly without leaving a remainder. The program should print each factor on a single line, space-separated, in ascending order.
+
+  Input Format
+  • The input consists of a single integer n.
+
+  Output Format
+  • Print all factors of n, space-separated, in ascending order. • For JavaScript, use process.stdout.write() for printing.
+
+*/
+
+function printFactors(n) {
+  for (let i = 1; i <= n / 2; i++) {
+    if (n % i === 0) process.stdout.write(`${i} `);
+  }
+  process.stdout.write(String(n));
+}
+
+/* 
+
+  Check if a Number is Prime
+  
+  Description
+  Write a program that accepts an integer "n" as input and checks whether it is a prime number. A prime number is a number greater than 1 that has no positive divisors other than 1 and itself. • If the number is prime, print "Prime: • Otherwise, print "Not Prime".
+
+  Input Format
+  • The input consists of a single integer n.
+
+  Output Format
+  • Print "Prime" if n is a prime number • Print "Not Prime" otherwise. • For JavaScript: Return an ans instead of printing.
+
+*/
+
+function isPrime(n) {
+  if (n === 1) return "Not Prime";
+  if (n === 2) return "Prime";
+  if (n % 2 === 0) return "Not Prime";
+  for (let i = 3; i <= Math.trunc(n / 2); i += 2) {
+    if (n % i === 0) return "Not Prime";
+  }
+  return "Prime";
+}
+
+/* 
+
+  Calculate Power of a Number
+  
+  Description
+  Write a program that accepts two integers, a and b, as input and calculates the value of a raised to the power of b (aAb). For example, if a = 2 and b 3, the result is 8 (since 23 = 8).
+
+  Input Format
+  • The first line contains an integer A (Base number). • The second line contains an integer B (Exponent).
+
+  Output Format
+  • Print the value of AAB. • For JavaScript: Return an ans instead of printing.
+
+*/
+
+function calculatePower(a, b) {
+  if (a === 0 && b === 0) return "Undefined";
+  if (a >= Math.pow(-10, 3) && a <= Math.pow(10, 3) && b >= 0 && b <= 30) {
+    return Math.pow(a, b);
+  }
+}
+
+/* 
+
+  Sum of Even and Odd Numbers in a Range
+  
+  Description
+  Write a program that accepts two integers start and end as input and calculates:
+  1. The sum of all even numbers within the range [start, end] (inclusive). 
+  2. The sum of all odd numbers within the range [start, end] (inclusive). • . If start is greater than end, swap the values before calculating the sum.
+
+  Input Format
+  • The first line contains an integer start(Lower bound of range). 
+  • The second line contains an integer end (Upper bound of range).
+
+  Output Format
+  • Print the sum of even numbers first. 
+  • Print the sum of odd numbers next. 
+  • For JavaScript: Return an array containing two numbers—the sum of even numbers first, followed by the sum of odd numbers.
+
+*/
+
+function sumEvenOddInRange(start, end) {
+  if (start > end) [start, end] = [end, start];
+  let evenSum = 0,
+    oddSum = 0;
+  if (!(start >= 0 && end <= Math.pow(10, 3))) return [evenSum, oddSum];
+  for (let i = start; i <= end; i++) {
+    if (i % 2 === 0) evenSum += i;
+    else oddSum += i;
+  }
+  return [evenSum, oddSum];
+}
