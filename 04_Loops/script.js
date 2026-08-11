@@ -342,3 +342,93 @@ function checkISBN(isbn){
 
   return sum % 11 === 0 ? 'Valid ISBN' : 'Invalid ISBN';
 }
+
+/* 
+
+  HCF/GCD
+
+  Description: The Highest Common Factor (HCF) or Greatest Common Divisor (GCD) of two numbers is the largest number that divides both numbers without leaving a remainder.
+
+  Example:
+  - Input: a = 12, b = 1,
+  - Output: 6
+
+  - Explanation: Factors of 12: {1,2,3,4,6,12}, Factors of 18: {1,2,3,6,9,18}.
+  - Common factors: {1,2,3,6}. The highest is 6.
+
+  Hint: Use the Euclidean algorithm: GCD(a, b) = GCD(b, a % b).
+
+*/
+
+function findHCF(a, b){
+  while(b > 0){
+    [a, b] = [b, a % b];
+  }
+  return a;
+}
+
+/* 
+
+  Harshad Number
+
+  Description: A number is a Harshad number if it is divisible by the sum of its digits.
+
+  Example:
+  - Input: 18
+  - Output: Harshad Number
+
+  - Explanation: Sum of digits (1 + 8) = 9, and 18 is divisible by 9.
+
+  Hint: Extract digits using modulo (%) and integer division (//).
+
+*/
+
+function checkHarshed(num){
+  if(num % ((num % 10) + Math.trunc(num / 10)) === 0) return "Harshad Number";
+  return "Not a Harshad Number";
+}
+
+/* 
+
+  Perfect Square
+
+  Description: A number is a perfect square if it is the square of an integer.
+
+  Example:
+  - Input: 25
+  - Output: Perfect Square
+
+  - Explanation: 5 × 5 = 25.
+
+  Hint: Use sqrt(N), check if it’s an integer.
+
+*/
+
+function perfectSquare(num){
+  if(!(Number.isInteger(num) && num >= 0)) return "Invalid Input!"
+  return Number.isInteger(Math.sqrt(num)) ? 'Perfect Square' : 'Not a Perfect Square';
+}
+
+/* 
+
+  Abundant Number
+
+  Description: A number is abundant if the sum of its proper divisors is greater than the number itself.
+
+  Example:
+  - Input: 12
+  - Output: Abundant Number
+
+  - Explanation: Proper divisors: 1, 2, 3, 4, 6 → Sum = 16 (greater than 12).
+
+  Hint: Use a loop to find proper divisors.
+
+*/
+
+function isAbundant(num){
+  let sum = 0;
+  for(let i = 1; i <= num/2; i++){
+    if(num % i === 0) sum += i;
+  }
+  return sum > num ? "Abundant" : "Not an Abundant Number";
+}
