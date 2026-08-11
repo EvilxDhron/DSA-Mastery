@@ -304,3 +304,41 @@ function sumEvenOddInRange(start, end) {
   }
   return [evenSum, oddSum];
 }
+
+/* 
+
+  ISBN Number
+
+  Description: An ISBN (International Standard Book Number) is a unique 10-digit number assigned to books. The ISBN is valid if the sum of its digits, each multiplied by its position (1 to 10), is divisible by 11.
+
+  Example:
+  • Input 020131452
+  • Output Invalid ISBN
+
+  Explanation: The sum of the digits multiplied by their positions is not divisible by 11.
+
+  • Input 0471958697
+  • Output Valid ISBN
+
+  Explanation: (Oxl + + + ... + is divisible by 11.
+
+  Hint: Use a loop to multiply each digit by its respective position and check
+  divisibility by 11.
+
+*/
+
+function checkISBN(isbn){
+  let count = 0, copy = isbn, sum = 0;
+  while(isbn > 0){
+    count++;
+    isbn = Math.floor(isbn / 10);
+  }
+  if(count !== 10) return `Invalid ISBN`;
+  for(let i = 1; i <= count; i++){
+    let digit = Math.floor(copy / Math.pow(10, count - i));
+    sum += digit * i;
+    copy = copy % Math.pow(10, count - i);
+  }
+
+  return sum % 11 === 0 ? 'Valid ISBN' : 'Invalid ISBN';
+}
