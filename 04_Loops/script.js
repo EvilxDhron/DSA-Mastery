@@ -432,3 +432,27 @@ function isAbundant(num){
   }
   return sum > num ? "Abundant" : "Not an Abundant Number";
 }
+
+/* 
+
+  Fibonacci Series
+
+  Description: Print Fibonacci series up to N terms using a loop.
+
+  Example:
+  - Input: N = 6
+  - Output: 0, 1, 1, 2, 3, 5
+
+  Hint: Use a loop and store previous two numbers.
+
+*/
+
+function fibonacci(num){
+  let a = 0, b = 1;
+  console.log(a, b);
+  for(let i = 0; i <= num; i++){
+    console.log(a+b);
+    b = a + b;
+    a = b - a;
+  }
+}
