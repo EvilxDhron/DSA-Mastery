@@ -20,6 +20,26 @@ function naturalNumbers(n) {
   }
 }
 
+// Print 'n' natural numbers using nodejs
+
+const readline = require("readline");
+
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+});
+
+function naturalNumbers2() {
+  rl.question("Enter a number here : ", (num) => {
+    for (let i = 1; i <= Number(num); i++) {
+      process.stdout.write(`${i} `);
+    }
+    rl.close();
+  });
+}
+
+naturalNumbers2();
+
 /* 
 
     Print Natural Numbers from N to 1
@@ -327,20 +347,22 @@ function sumEvenOddInRange(start, end) {
 
 */
 
-function checkISBN(isbn){
-  let count = 0, copy = isbn, sum = 0;
-  while(isbn > 0){
+function checkISBN(isbn) {
+  let count = 0,
+    copy = isbn,
+    sum = 0;
+  while (isbn > 0) {
     count++;
     isbn = Math.floor(isbn / 10);
   }
-  if(count !== 10) return `Invalid ISBN`;
-  for(let i = 1; i <= count; i++){
+  if (count !== 10) return `Invalid ISBN`;
+  for (let i = 1; i <= count; i++) {
     let digit = Math.floor(copy / Math.pow(10, count - i));
     sum += digit * i;
     copy = copy % Math.pow(10, count - i);
   }
 
-  return sum % 11 === 0 ? 'Valid ISBN' : 'Invalid ISBN';
+  return sum % 11 === 0 ? "Valid ISBN" : "Invalid ISBN";
 }
 
 /* 
@@ -360,8 +382,8 @@ function checkISBN(isbn){
 
 */
 
-function findHCF(a, b){
-  while(b > 0){
+function findHCF(a, b) {
+  while (b > 0) {
     [a, b] = [b, a % b];
   }
   return a;
@@ -383,8 +405,8 @@ function findHCF(a, b){
 
 */
 
-function checkHarshed(num){
-  if(num % ((num % 10) + Math.trunc(num / 10)) === 0) return "Harshad Number";
+function checkHarshed(num) {
+  if (num % ((num % 10) + Math.trunc(num / 10)) === 0) return "Harshad Number";
   return "Not a Harshad Number";
 }
 
@@ -404,9 +426,11 @@ function checkHarshed(num){
 
 */
 
-function perfectSquare(num){
-  if(!(Number.isInteger(num) && num >= 0)) return "Invalid Input!"
-  return Number.isInteger(Math.sqrt(num)) ? 'Perfect Square' : 'Not a Perfect Square';
+function perfectSquare(num) {
+  if (!(Number.isInteger(num) && num >= 0)) return "Invalid Input!";
+  return Number.isInteger(Math.sqrt(num))
+    ? "Perfect Square"
+    : "Not a Perfect Square";
 }
 
 /* 
@@ -425,10 +449,10 @@ function perfectSquare(num){
 
 */
 
-function isAbundant(num){
+function isAbundant(num) {
   let sum = 0;
-  for(let i = 1; i <= num/2; i++){
-    if(num % i === 0) sum += i;
+  for (let i = 1; i <= num / 2; i++) {
+    if (num % i === 0) sum += i;
   }
   return sum > num ? "Abundant" : "Not an Abundant Number";
 }
@@ -447,11 +471,12 @@ function isAbundant(num){
 
 */
 
-function fibonacci(num){
-  let a = 0, b = 1;
+function fibonacci(num) {
+  let a = 0,
+    b = 1;
   console.log(a, b);
-  for(let i = 0; i <= num; i++){
-    console.log(a+b);
+  for (let i = 0; i <= num; i++) {
+    console.log(a + b);
     b = a + b;
     a = b - a;
   }
